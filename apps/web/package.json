@@ -36,7 +36,7 @@
         "@uiw/react-color": "^2.3.4",
         "@xyflow/react": "^12.3.5",
         "ahooks": "^3.8.1",
-        "axios": "^1.7.7",
+        "axios": "^1.22.0",
         "barcode-detector": "3.0.6",
         "classnames": "^2.5.1",
         "dayjs": "^1.11.13",
