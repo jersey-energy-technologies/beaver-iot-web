@@ -192,4 +192,32 @@ jobs:
 
       - name: Enforce vulnerability scan result
         if: steps.scan.outcome == 'failure'
-        run: exit 1
+        run: |
+          if [[ ! -s security/vulnerabilities.json ]]; then
+            echo 'Trivy did not produce a vulnerability report.'
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path('security/vulnerabilities.json').read_text())
+          findings = [
+              (result.get('Target', 'unknown target'), vulnerability)
+              for result in report.get('Results', [])
+              for vulnerability in result.get('Vulnerabilities', []) or []
+          ]
+          if not findings:
+              print('Trivy report contains no vulnerability findings.')
+          else:
+              print(f'Trivy found {len(findings)} vulnerability finding(s):')
+              for target, vulnerability in findings:
+                  print(
+                      f"- {vulnerability.get('Severity', 'UNKNOWN')}: "
+                      f"{vulnerability.get('PkgName', 'unknown package')} "
+                      f"{vulnerability.get('InstalledVersion', 'unknown version')} "
+                      f"({vulnerability.get('VulnerabilityID', 'unknown advisory')}) "
+                      f"in {target}"
+                  )
+          PY
+          exit 1
