@@ -5,7 +5,6 @@ import { VitePWA } from 'vite-plugin-pwa';
 import vitePluginImport from 'vite-plugin-imp';
 import stylelint from 'vite-plugin-stylelint';
 import basicSsl from '@vitejs/plugin-basic-ssl';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import {
     parseEnvVariables,
     getViteEnvVarsConfig,
@@ -53,13 +52,6 @@ const DEFAULT_LESS_INJECT_MODULES = [
 ];
 
 const plugins: PluginOption[] = [
-    nodePolyfills({
-        include: ['buffer', 'process'],
-        globals: {
-            Buffer: true,
-            process: true,
-        },
-    }),
     stylelint({
         fix: true,
         cacheLocation: path.join(__dirname, 'node_modules/.cache/.stylelintcache'),

@@ -57,7 +57,9 @@
         "overrides": {
             "cross-spawn": "7.1.1",
             "minimatch@3": "3.1.4",
-            "minimatch@9": "11.0.10",
+            "minimatch@9": "11.0.27",
+            "minimatch@5": "5.1.9",
+            "minimatch@10": "11.0.27",
             "flatted": "3.4.2",
             "picomatch@2": "2.3.2",
             "picomatch@4": "4.0.4",
@@ -100,7 +102,22 @@
             "ws": "8.23.4",
             "uuid": "11.1.1",
             "echarts": "6.1.0",
-            "follow-redirects": "1.16.3"
+            "follow-redirects": "1.16.3",
+            "shell-quote": "1.11.0",
+            "pbkdf2": "3.1.7",
+            "cipher-base": "1.0.5",
+            "sha.js": "2.4.12",
+            "elliptic": "6.6.1",
+            "@babel/core": "7.29.20",
+            "@babel/helpers": "7.29.20",
+            "@babel/plugin-transform-modules-systemjs": "7.29.18",
+            "browserslist": "4.30.0",
+            "tmp": "0.2.7",
+            "glob@11": "14.0.6",
+            "glob@13": "14.0.6",
+            "bn.js@4": "4.12.5",
+            "bn.js@5": "5.2.5",
+            "serialize-javascript": "7.1.6"
         }
     }
 }
