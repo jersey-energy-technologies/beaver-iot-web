@@ -12,7 +12,7 @@ const folderNames = (() => {
         }, [] as string[]);
     };
 
-    const modules = import.meta.glob('../plugins/**');
+    const modules = import.meta.glob(['../plugins/**', '!../plugins/index.ts']);
     return getFolderName(modules);
 })();
 
