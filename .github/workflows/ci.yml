@@ -44,6 +44,7 @@ jobs:
           socketcli \
             --target-path "$GITHUB_WORKSPACE" \
             --scm github \
+            --generate-license \
             --pr-number "$PR_NUMBER"
 
   dependency-review:
