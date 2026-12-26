@@ -58,7 +58,7 @@ jobs:
       - name: Review dependency changes
         uses: actions/dependency-review-action@v4
         with:
-          allow-licenses: MIT, BSD-2-Clause, BSD-3-Clause
+          allow-licenses: MIT, BSD-2-Clause, BSD-3-Clause, ISC, BlueOak-1.0.0
 
   build:
     name: Build web application
